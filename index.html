@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Style Omni Dice Roller // Multi-Theme Interactive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Caveat:wght@700&family=Cinzel:ital,wght@0,700;1,900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;900&family=Outfit:wght@600;800&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,700;1,900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="theme-backdrop" aria-hidden="true"></div>
+
+  <main class="app-shell">
+
+    <nav class="switcher-panel" aria-label="Pemilih 10 Gaya UI">
+      <div class="switcher-header">
+        <span class="switcher-title">PILIH GAYA UI (1-10)</span>
+        <div class="theme-select-wrap">
+          <select id="themeDropdown" class="theme-dropdown" aria-label="Pilih Tema dari Dropdown"></select>
+        </div>
+      </div>
+
+      <div class="theme-pills-scroll" id="themePillsBar"></div>
+    </nav>
+
+    <header class="ui-card app-header">
+      <div class="brand-group">
+        <span class="theme-tag-badge" id="activeThemeBadge">01 // LIQUID GLASS</span>
+        <h1 class="app-title" id="appMainTitle">OMNI DICE ROLLER</h1>
+        <p class="app-subtitle">Klik panggung dadu atau tekan <strong>[Spasi]</strong> untuk melempar</p>
+      </div>
+
+      <button id="sfxToggleBtn" class="sfx-btn" title="Aktifkan/Matikan Efek Suara">
+        <span id="sfxText">SFX ON</span>
+      </button>
+    </header>
+
+    <section class="ui-card">
+      <div class="section-head">
+        <span class="section-label">Pilih Jenis Dadu</span>
+        <span class="section-meta" id="diceSidesMeta">D20 (20 SISI)</span>
+      </div>
+
+      <div class="dice-selector-grid" id="diceSelectorGrid">
+        <button class="die-choice-btn" data-sides="4">D4</button>
+        <button class="die-choice-btn" data-sides="6">D6</button>
+        <button class="die-choice-btn" data-sides="8">D8</button>
+        <button class="die-choice-btn" data-sides="10">D10</button>
+        <button class="die-choice-btn" data-sides="12">D12</button>
+        <button class="die-choice-btn active" data-sides="20">D20</button>
+        <button class="die-choice-btn" data-sides="100">D100</button>
+      </div>
+
+      <div class="modifiers-row">
+        <div class="stepper-box">
+          <span class="stepper-label">Jumlah Dadu</span>
+          <div class="stepper-controls">
+            <button id="qtyMinusBtn" class="step-btn" aria-label="Kurangi Jumlah Dadu">-</button>
+            <span id="qtyValDisplay" class="step-value">1</span>
+            <button id="qtyPlusBtn" class="step-btn" aria-label="Tambah Jumlah Dadu">+</button>
+          </div>
+        </div>
+
+        <div class="stepper-box">
+          <span class="stepper-label">Modifier (+/-)</span>
+          <div class="stepper-controls">
+            <button id="modMinusBtn" class="step-btn" aria-label="Kurangi Modifier">-</button>
+            <span id="modValDisplay" class="step-value">+0</span>
+            <button id="modPlusBtn" class="step-btn" aria-label="Tambah Modifier">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-card arena-card" id="arenaStage" role="button" tabindex="0" aria-label="Klik untuk mengocok dadu">
+      <div class="arena-deco-layer" aria-hidden="true"></div>
+
+      <div class="handdrawn-note" id="handdrawnNote">HOKI!</div>
+      <div class="manga-shout-floating" id="mangaShoutText">KLOTAK!!</div>
+
+      <div class="arena-top-info">
+        <span id="rollCounterBadge">LEMPARAN #0</span>
+        <span id="formulaDisplayBadge">1D20 + 0</span>
+      </div>
+
+      <div class="dice-stage" id="diceVisualStage"></div>
+
+      <div class="result-box">
+        <span class="reaction-badge" id="reactionBadge">SIAP KOCOK</span>
+        <div class="total-display-row">
+          <span class="total-label">TOTAL</span>
+          <span class="total-number" id="totalScoreDisplay">20</span>
+        </div>
+        <div class="breakdown-text" id="breakdownDisplay">Tekan tombol di bawah untuk melempar dadu</div>
+      </div>
+    </section>
+
+    <button id="rollMainBtn" class="roll-main-btn">
+      <span>KOCOK DADU (ROLL)</span>
+    </button>
+
+    <section class="ui-card">
+      <div class="luck-header">
+        <span>LUCK METER // <span id="luckStatusLabel">NETRAL</span></span>
+        <span id="luckPercentText">50%</span>
+      </div>
+
+      <div class="luck-meter-track">
+        <div class="luck-meter-fill" id="luckStandardFill" style="width: 50%;"></div>
+        <div class="luck-segments-overlay" id="luckSegmentsGrid"></div>
+
+        <svg class="wavy-meter-svg" viewBox="0 0 300 26" preserveAspectRatio="none">
+          <path d="M 4 13 Q 19 3, 34 13 T 64 13 T 94 13 T 124 13 T 154 13 T 184 13 T 214 13 T 244 13 T 274 13 T 296 13"
+                fill="none" stroke="rgba(43, 106, 33, 0.22)" stroke-width="6" stroke-linecap="round" />
+          <path id="wavyProgressPath"
+                d="M 4 13 Q 19 3, 34 13 T 64 13 T 94 13 T 124 13 T 154 13 T 184 13 T 214 13 T 244 13 T 274 13 T 296 13"
+                fill="none" stroke="#2B6A21" stroke-width="6" stroke-linecap="round"
+                stroke-dasharray="320" stroke-dashoffset="160" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="ui-card">
+      <div class="section-head">
+        <span class="section-label">Riwayat Lemparan</span>
+        <button id="clearHistoryBtn" class="clear-history-btn">Hapus Riwayat</button>
+      </div>
+
+      <div class="history-list" id="historyListContainer">
+        <div class="history-empty">Belum ada riwayat lemparan dadu.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
